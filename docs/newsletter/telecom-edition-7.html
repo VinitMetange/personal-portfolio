@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your Autonomous Network Is Heading for High-Risk AI Rules | AI-Telecom Brief #7</title>
+  <title>Your Autonomous Network May Be Heading for High-Risk AI Rules | AI-Telecom Brief #7</title>
   <meta name="description" content="The EU AI Act's high-risk rules for critical infrastructure apply from December 2, 2027, after the AI Omnibus moved the date. This edition explains what they would ask of AI-powered network management, agentic fault resolution and NWDAF-fed automation, and why the compliance architecture and the Level 3 autonomy architecture are asking for the same thing. By Vinit Metange.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -561,7 +561,7 @@
       <span class="nav-crumb" aria-hidden="true">/</span>
       <a href="index.html" class="nav-series">Newsletter</a>
       <span class="nav-crumb" aria-hidden="true">/</span>
-      <span class="nav-title">Your Autonomous Network Is Heading for High-Risk AI Rules</span>
+      <span class="nav-title">Your Autonomous Network May Be Heading for High-Risk AI Rules</span>
     </div>
   </nav>
 
@@ -580,7 +580,7 @@
     <!-- Header -->
     <header class="article-header">
       <p class="eyebrow">Deep Dive: EU AI Act High-Risk Rules × Telecom Autonomous Networks</p>
-      <h1>Your Autonomous Network Is Heading for High-Risk AI Rules. <em>They Now Apply From December 2027.</em></h1>
+      <h1>Your Autonomous Network May Be Heading for High-Risk AI Rules. <em>They Now Apply From December 2027.</em></h1>
       <div class="article-meta">
         <span class="meta-author">Vinit Metange</span>
         <span class="meta-dot">·</span>
@@ -594,11 +594,12 @@
     <div class="callout" role="note">
       <p class="callout-label">Correction, December 21, 2026</p>
       <p>The original version of this edition said the EU AI Act's high-risk rules became enforceable on August 2, 2026. That was wrong. The AI Omnibus, in force since July 27, 2026, moved them to December 2, 2027 for areas including critical infrastructure, and to August 2, 2028 for AI built into regulated products. The headline and every passage that relied on the earlier date have been corrected. Source: <a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" target="_blank" rel="noopener">European Commission</a>.</p>
+      <p style="margin-top:12px">Three other claims were also wrong and have been corrected. The original treated most network automation as high-risk, but the Act covers only safety components of critical digital infrastructure. It said a notified body must assess these systems, when providers use internal control. It also said they go into the public EU database, when they are registered at national level. The risk-tier table has been revised to match. Sources: <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener">Regulation (EU) 2024/1689</a> and <a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj" target="_blank" rel="noopener">Regulation (EU) 2026/1744</a>.</p>
     </div>
 
     <!-- Summary callout (no label per CLAUDE.md) -->
     <div class="tldr" role="note">
-      <p>The EU AI Act's high-risk obligations for critical infrastructure apply from December 2, 2027, after the AI Omnibus moved the date. That gives European telecom operators running AI-powered network management, closed-loop NWDAF automation, or agentic fault resolution time to prepare. Meanwhile, the industry is celebrating Vodafone Albania's agentic 5G slicing demo and shipping intent-driven management systems designed to remove humans from the approval loop. The collision between these two trajectories deserves far more discussion than it is getting. This edition explains what high-risk classification actually requires of network AI, where the four compliance burdens hit hardest, and why the governance architecture that satisfies the EU AI Act and the governance architecture that clears TM Forum Level 3 are the same thing.</p>
+      <p>The EU AI Act's high-risk obligations for critical infrastructure apply from December 2, 2027, after the AI Omnibus moved the date. That gives European telecom operators running AI-powered network management, closed-loop NWDAF automation, or agentic fault resolution time to work out which of their systems are in scope, and to prepare. Meanwhile, the industry is celebrating Vodafone Albania's agentic 5G slicing demo and shipping intent-driven management systems designed to remove humans from the approval loop. The collision between these two trajectories deserves far more discussion than it is getting. This edition explains what high-risk classification actually requires of network AI, where the four compliance burdens hit hardest, and why the governance architecture that satisfies the EU AI Act and the governance architecture that clears TM Forum Level 3 are the same thing.</p>
     </div>
 
     <!-- The Lead -->
@@ -612,7 +613,9 @@
 
       <p>The EU AI Act's high-risk provisions, which apply from December 2, 2027, require precisely the opposite: that humans can effectively oversee high-risk AI systems and intervene when needed. Fines for non-compliance reach <span class="stat-warn">€15 million or 3% of global annual turnover</span>, whichever is higher.</p>
 
-      <p>Under Article 6 of the Act, AI systems that manage critical infrastructure (including telecommunications) and make real-time decisions affecting large user populations qualify for high-risk classification. Network traffic management, quality-of-service optimization, and closed-loop automation driven by the NWDAF (Network Data Analytics Function, defined in 3GPP TS 23.288) are squarely in scope. Predictive maintenance models and customer service chatbots fall into the limited-risk category. But the systems operators are most excited about sit in the most scrutinized tier. Conformity assessment is something to plan for now, before the rules apply.</p>
+      <p>Not every network AI system will be high-risk. For critical digital infrastructure, Annex III of the Act covers AI intended to be used as a safety component. The AI Omnibus narrowed this further: AI used solely for non-safety purposes such as performance optimization, service efficiency, or automation does not qualify, unless its failure or malfunction would endanger health and safety.</p>
+
+      <p>That probably leaves out a good deal of traffic management, quality-of-service optimization, and closed-loop automation driven by the NWDAF (Network Data Analytics Function, defined in 3GPP TS 23.288). The harder cases are systems whose failure could put people at risk, such as automation that affects emergency communications. My view is that operators should classify each system by its intended purpose and what happens when it fails, and write down the reasoning now. The rest of this edition covers what applies to the systems that do qualify.</p>
     </section>
 
     <!-- Deep Dive -->
@@ -630,17 +633,17 @@
         </div>
         <div class="risk-row tier-high" role="row">
           <div class="risk-tier" role="cell">High-Risk<br><span style="font-size:10px;font-weight:400;color:var(--amber)">Art. 6</span></div>
-          <div class="risk-systems" role="cell">Network traffic management AI; QoS optimization engines; NWDAF-fed closed-loop automation; agentic fault resolution; AI-driven fraud detection (call pattern / billing analysis)</div>
-          <div class="risk-article" role="cell">Conformity assessment; technical documentation; human oversight mechanism (Art. 14); EU database registration; post-market monitoring</div>
+          <div class="risk-systems" role="cell">AI used as a safety component of critical digital infrastructure. Network automation, including agentic fault resolution, only where its failure would endanger health and safety</div>
+          <div class="risk-article" role="cell">Conformity assessment; technical documentation; human oversight mechanism (Art. 14); registration at national level; post-market monitoring</div>
         </div>
         <div class="risk-row tier-limited" role="row">
-          <div class="risk-tier" role="cell">Limited<br><span style="font-size:10px;font-weight:400;color:var(--cyan)">Art. 52</span></div>
-          <div class="risk-systems" role="cell">Customer service chatbots (billing, tech support); predictive maintenance models for fiber and cellular infrastructure</div>
+          <div class="risk-tier" role="cell">Limited<br><span style="font-size:10px;font-weight:400;color:var(--cyan)">Art. 50</span></div>
+          <div class="risk-systems" role="cell">Customer service chatbots (billing, tech support)</div>
           <div class="risk-article" role="cell">Transparency disclosure: users must be informed they are interacting with an AI system</div>
         </div>
         <div class="risk-row tier-minimal" role="row">
-          <div class="risk-tier" role="cell">Minimal<br><span style="font-size:10px;font-weight:400;color:var(--green)">Art. 53</span></div>
-          <div class="risk-systems" role="cell">Basic network analytics, reporting dashboards, non-critical recommendation tools</div>
+          <div class="risk-tier" role="cell">Minimal<br><span style="font-size:10px;font-weight:400;color:var(--green)">Art. 95</span></div>
+          <div class="risk-systems" role="cell">Network analytics and dashboards; traffic, QoS, and maintenance tools used solely for performance or efficiency, where failure would not endanger health and safety</div>
           <div class="risk-article" role="cell">No mandatory obligations; voluntary codes of conduct encouraged</div>
         </div>
       </div>
@@ -661,12 +664,12 @@
 
       <div class="callout" role="note">
         <p class="callout-label">Key Spec Reference</p>
-        <p><strong>3GPP TS 28.312 (Intent-Driven Management for Mobile Networks, Release 18)</strong> defines a closed-loop architecture in which an intent engine translates business-level policies into network configuration changes, executed autonomously without per-action human approval. This is exactly what Level 3 and Level 4 autonomy requires, and exactly the architecture profile that Article 14 scrutinizes most closely. The standard and the regulation are not incompatible. But the operator must build the compliance layer explicitly into the intent-driven loop, not assume that autonomy by design satisfies oversight by design.</p>
+        <p><strong>3GPP TS 28.312 (Intent-Driven Management for Mobile Networks, Release 18)</strong> defines a closed-loop architecture in which an intent engine translates business-level policies into network configuration changes, executed autonomously without per-action human approval. This is exactly what Level 3 and Level 4 autonomy requires. The standard and the regulation are not incompatible. But where such a system is classed as high-risk, the operator must build the compliance layer explicitly into the intent-driven loop, not assume that autonomy by design satisfies oversight by design.</p>
       </div>
 
-      <h3>3. EU Database Registration: A Process That Does Not Exist Yet</h3>
+      <h3>3. National Registration: A New Step Before Deployment</h3>
 
-      <p>Every high-risk AI system must be entered in the EU's publicly accessible AI database before being placed on the market or put into service. This is a genuinely new operational requirement for telecom operators. There is currently no industry process for pre-deployment regulatory registration of network software. Systems are shipped through change management workflows, not regulatory filings.</p>
+      <p>High-risk AI systems in critical infrastructure must be registered at national level, not in the public EU database used for most other high-risk categories (Article 49(5)). This is a genuinely new operational requirement for telecom operators. There is currently no industry process for pre-deployment regulatory registration of network software. Systems are shipped through change management workflows, not regulatory filings.</p>
 
       <p>The timing question this raises is pointed. Vodafone Albania and Nokia demonstrated their agentic 5G slicing system (making autonomous decisions about network resource allocation during emergencies and high-demand events) on July 9, 2026, well before the high-risk rules apply. The open question is how systems like it will be classified and registered once those rules apply in December 2027, and operators building them today can start planning for that.</p>
 
@@ -674,7 +677,7 @@
 
       <p>Providers must implement monitoring systems and report serious malfunctions to national authorities on defined timelines. For network AI, a "serious incident" likely includes any autonomous action causing service degradation above a user-count threshold. Good NOC practice already requires decision logging; regulatory reporting to authorities is a different category of obligation entirely. It creates a formal relationship between telecom operators and national AI authorities that currently does not exist in most operating models.</p>
 
-      <p>The fifth component, conformity assessment, is the one that requires the longest lead time. High-risk systems cannot be self-certified; they require assessment by a notified body. For operators who have been treating network AI as an internal software deployment, this is an entirely new procurement and compliance category with a supplier ecosystem that is not yet mature for telecom-specific systems.</p>
+      <p>The fifth component is conformity assessment. For high-risk systems in critical infrastructure, the provider does this through internal control, with no notified body involved (Article 43(2)). That removes an external gate, but it puts the burden of proof on the provider: the documentation, risk management, and oversight design have to stand up if an authority asks to see them. Operators who build their own network AI may find themselves in the provider role.</p>
     </section>
 
     <!-- Standards Watch -->
@@ -699,7 +702,7 @@
             <tr>
               <td><span class="chip chip-cyan">3GPP TS 28.312 Rel-18</span></td>
               <td>Intent-Driven Management for Mobile Networks: defines the closed-loop intent engine architecture that autonomously translates policy into network configuration without per-action approval</td>
-              <td>The spec that defines the autonomy architecture Article 14 will scrutinize most closely. Operators using TS 28.312-aligned systems must add an explicit compliance layer to satisfy "effective oversight"</td>
+              <td>The spec that defines the autonomy architecture. Operators whose TS 28.312-aligned systems are classed as high-risk must add an explicit compliance layer to satisfy "effective oversight"</td>
             </tr>
             <tr>
               <td><span class="chip">TM Forum IG1251</span></td>
@@ -717,7 +720,7 @@
       <h2 id="one-thing-h">The Compliance Architecture and the Autonomy Architecture Are the Same Thing</h2>
 
       <div class="pullquote">
-        <p>The EU AI Act's human oversight requirement does not mean a human must approve every network action. Article 14 requires that humans <strong>"can effectively oversee"</strong> the system and "can intervene and correct." It mandates an architectural capability, not per-action approval. That requirement is nearly identical to what TM Forum IG1251 Level 3 governance demands: a closed-loop system with an auditable reasoning trace, documented override paths, and explainable decisions a change board can review after the fact. Operators who built toward Level 3 for the right reasons already have most of what Article 14 requires. Operators who built autonomy by quietly removing oversight will need to retrofit it. The regulation did not create a new problem. It will turn an existing design debt into a legal liability.</p>
+        <p>The EU AI Act's human oversight requirement does not mean a human must approve every network action. Article 14 requires that humans <strong>"can effectively oversee"</strong> the system and "can intervene and correct." It mandates an architectural capability, not per-action approval. That requirement is nearly identical to what TM Forum IG1251 Level 3 governance demands: a closed-loop system with an auditable reasoning trace, documented override paths, and explainable decisions a change board can review after the fact. Operators who built toward Level 3 for the right reasons already have most of what Article 14 requires. Operators who built autonomy by quietly removing oversight will need to retrofit it. The regulation did not create a new problem. For systems in scope, it will turn an existing design debt into a legal liability.</p>
       </div>
     </section>
 
@@ -738,6 +741,8 @@
       <div class="sources">
         <ol>
           <li>European Commission, "AI Act" (application timeline, checked December 21, 2026): <a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" target="_blank" rel="noopener">digital-strategy.ec.europa.eu</a></li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener">Regulation (EU) 2024/1689</a> (AI Act): Articles 6, 14, 43(2), 49(5), 50 and 95; Annex III, point 2; Recital 55</li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj" target="_blank" rel="noopener">Regulation (EU) 2026/1744</a> (AI Omnibus): amended Articles 3(14), 6(1a), 6(1b) and 113</li>
           <li>European Commission, "Commission starts enforcing AI Act rules and new transparency requirements on 2 August" (August 2, 2026): <a href="https://ec.europa.eu/commission/presscorner/detail/en/ip_26_1714" target="_blank" rel="noopener">ec.europa.eu</a></li>
           <li>European Commission, "Safer and more transparent AI" (August 2, 2026): <a href="https://commission.europa.eu/news-and-media/news/safer-and-more-transparent-ai-2026-08-02_en" target="_blank" rel="noopener">commission.europa.eu</a></li>
           <li>Plan Be Eco, "EU AI Act: IT and Telecommunications 2026": <a href="https://planbe.eco/en/blog/eu-ai-act-for-the-it-and-telecommunications-industry/" target="_blank" rel="noopener">planbe.eco</a></li>
