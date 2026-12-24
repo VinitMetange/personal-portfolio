@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this project is
 
-A personal portfolio site for Vinit Metange — a static single-page site with no build step, no framework, and no dependencies beyond two Google Fonts. The entire site is three files in `docs/`.
+A personal portfolio site for Vinit Metange — a static site with no build step, no framework, and no dependencies beyond two Google Fonts. Everything published lives in `docs/`: a tabbed main page, plus standalone newsletter and guide pages.
 
 ## Deployment
 
@@ -20,23 +20,37 @@ There is no build, compile, or bundler step.
 
 ```
 docs/
-  index.html   — full single-page site (all sections inline)
-  styles.css   — design system + all component styles
-  script.js    — all client-side behaviour (IIFE, no modules)
+  index.html    — main page (all tabs inline)
+  styles.css    — design system + component styles for the main page
+  script.js     — all client-side behaviour (IIFE, no modules)
+  newsletter/   — index.html plus one page per edition
+  guides/       — long-form guides
+  assets/       — profile and project images
+.claude/skills/ — project skills (the rest of .claude/ is gitignored)
 ```
 
 ## Architecture decisions
 
-**Single HTML file.** All sections (Hero, Credibility Strip, About, Services, Work, Experience, Contact) live in `docs/index.html` as sequential HTML. Sections are separated by comments like `<!-- SERVICES -->`.
+**Tabbed main page.** `docs/index.html` holds six tab panels (Home, Services, Work, Experience, Content, Contact) with ids like `tab-home`. Services and Content also have sub-tabs (`subtab-*`). `script.js` handles the switching.
+
+**Standalone newsletter and guide pages.** These don't load `styles.css` or `script.js`. Each has its own inline `<style>`, so a change to the main design system does not reach them.
 
 **CSS custom properties for theming.** `styles.css` uses `:root` for the light theme tokens and `[data-theme="dark"]` overrides the same token names. Light/dark toggle is driven by `data-theme` on `<html>` and persisted to `localStorage` under key `vm-theme`.
 
-**Scroll reveal.** Elements with class `.reveal` are animated in via `IntersectionObserver` in `script.js`. Adding `.reveal` to any element opts it into the fade-in-on-scroll behaviour.
+**Reveal on tab open.** Elements with class `.reveal` get `.visible` when their tab or sub-tab is opened, through `triggerReveal` in `script.js`. It is not based on scroll position.
 
 **Fonts.** `Instrument Serif` (display/headings) and `Inter` (body) are loaded from Google Fonts. CSS tokens `--font-display` and `--font-body` are used throughout.
 
-**Contact form.** Submits via Formspree (POST to `https://formspree.io/f/${FORMSPREE_ID}`). The form ID constant `FORMSPREE_ID` is at the top of the handler in `script.js:159`. Replace `YOUR_FORM_ID` with the actual Formspree form ID to activate it.
+**Contact form.** There is no backend. The handler in `script.js` opens the visitor's email app with a pre-filled `mailto:` message.
+
+## Newsletter editions
+
+Use the `newsletter-edition` skill to add or correct an edition. Each edition is also listed in `docs/newsletter/index.html` and `docs/index.html`, including an edition count. To check the wiring:
+
+```bash
+python3 .claude/skills/newsletter-edition/scripts/check_editions.py
+```
 
 ## Accent colour
 
-`--accent: #0d9488` (teal-600). Used for links, CTAs, and highlights. `--accent-hi` is the hover/active shade; `--accent-lo` is the pale background tint.
+`--accent: #6d28d9` (violet) in the light theme, with `--cyan: #0891b2` as the secondary colour. `--accent-hi` is the hover/active shade; `--accent-lo` is the pale background tint.

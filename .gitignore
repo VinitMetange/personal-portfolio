@@ -10,5 +10,6 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Claude memory
-.claude/
+# Claude Code: share project skills, keep everything else local
+.claude/*
+!.claude/skills/
