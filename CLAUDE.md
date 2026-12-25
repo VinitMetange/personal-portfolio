@@ -26,7 +26,6 @@ docs/
   newsletter/   — index.html plus one page per edition
   guides/       — long-form guides
   assets/       — profile and project images
-.claude/skills/ — project skills (the rest of .claude/ is gitignored)
 ```
 
 ## Architecture decisions
@@ -45,10 +44,20 @@ docs/
 
 ## Newsletter editions
 
-Use the `newsletter-edition` skill to add or correct an edition. Each edition is also listed in `docs/newsletter/index.html` and `docs/index.html`, including an edition count. To check the wiring:
+The skills are not in this repo. They are installed for all folders in `~/.claude/skills` and kept in the private `ai-content-skills` repo.
+
+| Skill | Produces |
+|---|---|
+| `ai-telecom-pm-newsletter` | AI-Telecom Brief edition + LinkedIn post |
+| `ai-security-newsletter` | The Agentic PM Brief edition + LinkedIn post |
+| `ai-daily-signal` | The AI Signal daily edition + LinkedIn post |
+| `ai-consultant` | Consulting posts for LinkedIn, client assessments and proposals |
+| `newsletter-edition` | Builds, links, checks and corrects edition pages; holds the shared fact, voice and post rules |
+
+Drafts and claim ledgers go in `drafts/`, which is gitignored because this repo is public. Each edition is also listed in `docs/newsletter/index.html` and `docs/index.html`, including an edition count. To check the wiring:
 
 ```bash
-python3 .claude/skills/newsletter-edition/scripts/check_editions.py
+python3 ~/.claude/skills/newsletter-edition/scripts/check_editions.py
 ```
 
 ## Accent colour

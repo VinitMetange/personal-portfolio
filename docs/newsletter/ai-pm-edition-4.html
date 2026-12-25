@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google's AI Now Approves Agent Actions | The Agentic PM Brief #4</title>
+  <meta name="description" content="Google DeepMind's security oversight agent checks what AI agents do before they do it. What its own white paper says about the gains, the gap between sessions, and seven questions to ask before an AI approves your agent's actions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:         #f7f7fc;
+      --surface:    #ffffff;
+      --bg-muted:   #eeeef8;
+      --border:     #d0d0e8;
+      --text-1:     #0a0a1a;
+      --text-2:     #505078;
+      --text-3:     #8888a8;
+      --accent:     #6d28d9;
+      --accent-lo:  #ede9fe;
+      --cyan:       #0891b2;
+      --cyan-lo:    #cffafe;
+      --amber:      #b45309;
+      --amber-lo:   #fff7ed;
+      --font-display: 'Instrument Serif', Georgia, serif;
+      --font-body:    'Inter', -apple-system, sans-serif;
+      --font-mono:    ui-monospace, 'SF Mono', Consolas, monospace;
+    }
+
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text-1);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(247,247,252,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-back {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-2);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: color .15s;
+    }
+    .nav-back:hover { color: var(--accent); }
+    .nav-crumb { font-size: 13px; color: var(--border); }
+    .nav-series {
+      font-size: 13px;
+      color: var(--text-2);
+      text-decoration: none;
+    }
+    .nav-series:hover { color: var(--accent); }
+    .nav-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-1);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 280px;
+    }
+
+    /* Masthead */
+    .masthead {
+      background: var(--text-1);
+      padding: 0 24px;
+    }
+    .masthead-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 18px 0;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .masthead-series {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+      color: var(--accent);
+    }
+    .masthead-divider { width: 1px; height: 14px; background: #2a2a3a; }
+    .masthead-edition {
+      font-size: 12px;
+      font-family: var(--font-mono);
+      color: #505070;
+      letter-spacing: .04em;
+    }
+    .masthead-date {
+      margin-left: auto;
+      font-size: 12px;
+      font-family: var(--font-mono);
+      color: #404060;
+    }
+
+    /* Article wrapper */
+    .article {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 24px 96px;
+    }
+
+    /* Article header */
+    .article-header {
+      padding: 52px 0 40px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 44px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4.5vw, 44px);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--text-1);
+      text-wrap: balance;
+      margin-bottom: 22px;
+    }
+    h1 em { font-style: italic; color: var(--accent); }
+
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .meta-author { font-size: 14px; font-weight: 600; color: var(--text-1); }
+    .meta-dot { color: var(--text-3); }
+    .meta-readtime { font-size: 13px; color: var(--text-3); }
+    .spec-tag {
+      font-size: 11px;
+      font-weight: 500;
+      font-family: var(--font-mono);
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      padding: 3px 8px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    /* Summary callout */
+    .tldr {
+      background: var(--cyan-lo);
+      border-left: 3px solid var(--cyan);
+      padding: 20px 24px;
+      margin-bottom: 48px;
+      border-radius: 0 6px 6px 0;
+    }
+    .tldr p { font-size: 15px; color: var(--text-1); margin: 0; }
+
+    /* Sections */
+    .section { margin-bottom: 56px; }
+    .section + .section {
+      padding-top: 44px;
+      border-top: 1px solid var(--border);
+    }
+    .section-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+      color: var(--text-3);
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3.5vw, 32px);
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--text-1);
+      text-wrap: balance;
+      margin-bottom: 22px;
+    }
+    h3 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.3;
+      color: var(--text-1);
+      margin-bottom: 14px;
+    }
+    .article p {
+      max-width: 68ch;
+      margin-bottom: 20px;
+      color: var(--text-1);
+      font-size: 16px;
+    }
+    .article p:last-child { margin-bottom: 0; }
+
+    /* Stat highlights */
+    .stat { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--cyan); }
+    .stat-warn { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--amber); }
+    .stat-accent { font-weight: 600; color: var(--accent); }
+
+    /* Blockers */
+    .blocker {
+      margin-bottom: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .blocker:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+    .blocker-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--accent-lo);
+      border: 1px solid #ddd6fe;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      margin-bottom: 14px;
+    }
+
+    /* Spec block */
+    .spec-block {
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      padding: 18px 22px;
+      margin: 32px 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .callout-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+      margin-bottom: 8px;
+    }
+    .spec-block .callout-label { color: var(--accent); }
+    .spec-block p {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.8;
+      color: var(--text-2);
+      margin: 0;
+      max-width: none;
+    }
+    .spec-block strong { color: var(--text-1); font-weight: 600; }
+
+    /* Architecture Spotlight table */
+    .spotlight-grid {
+      display: grid;
+      gap: 2px;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .spotlight-row {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+    }
+    .spotlight-label {
+      background: var(--bg-muted);
+      padding: 16px 18px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      color: var(--accent);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+    }
+    .spotlight-label-warn {
+      color: var(--amber);
+    }
+    .spotlight-row:last-child .spotlight-label,
+    .spotlight-row:last-child .spotlight-body {
+      border-bottom: none;
+    }
+    .spotlight-body {
+      background: var(--surface);
+      padding: 16px 20px;
+      font-size: 14px;
+      color: var(--text-1);
+      line-height: 1.6;
+      border-bottom: 1px solid var(--border);
+    }
+    .spotlight-body p { font-size: 14px; max-width: none; margin-bottom: 0; }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 8px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    thead th {
+      background: var(--bg-muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+      color: var(--text-2);
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    tbody td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-1);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: var(--bg-muted); }
+    .chip {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: var(--accent-lo);
+      color: var(--accent);
+      padding: 2px 7px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+    .chip-cyan {
+      background: var(--cyan-lo);
+      color: var(--cyan);
+    }
+    .chip-warn {
+      background: var(--amber-lo);
+      color: var(--amber);
+    }
+
+    /* Pullquote */
+    .pullquote {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px 28px 28px 34px;
+      margin-top: 8px;
+    }
+    .pullquote::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: linear-gradient(to bottom, var(--accent), var(--cyan));
+      border-radius: 8px 0 0 8px;
+    }
+    .pullquote p {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-style: italic;
+      line-height: 1.65;
+      color: var(--text-1);
+      margin: 0;
+      max-width: none;
+    }
+    .pullquote strong { font-style: normal; color: var(--accent); }
+    .pullquote-source {
+      margin-top: 14px;
+      font-size: 12px;
+      font-family: var(--font-mono);
+      color: var(--text-3);
+    }
+
+    /* Vinit's Take */
+    .take-box {
+      background: var(--text-1);
+      border-radius: 10px;
+      padding: 32px 36px;
+      margin-top: 8px;
+    }
+    .take-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+      color: var(--cyan);
+      margin-bottom: 14px;
+    }
+    .take-box p {
+      font-size: 16px;
+      line-height: 1.75;
+      color: #c8d8f0;
+      max-width: none;
+      margin-bottom: 0;
+    }
+
+    /* Sources */
+    .sources {
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-top: 8px;
+    }
+    .sources ol {
+      list-style: decimal;
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+    }
+    .sources li {
+      font-size: 12.5px;
+      font-family: var(--font-mono);
+      color: var(--text-2);
+      line-height: 1.55;
+    }
+    .sources a { color: var(--cyan); text-decoration: none; }
+    .sources a:hover { text-decoration: underline; }
+
+    /* Edition nav */
+    .edition-nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .edition-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-2);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: color .15s;
+    }
+    .edition-link:hover { color: var(--accent); }
+
+    /* Footer */
+    .article-footer {
+      margin-top: 64px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+    .footer-bio {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .footer-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 18px;
+      color: white;
+      font-style: italic;
+    }
+    .footer-bio-text p {
+      font-size: 14px;
+      color: var(--text-2);
+      margin-bottom: 6px;
+      max-width: none;
+    }
+    .footer-bio-text a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .footer-bio-text a:hover { text-decoration: underline; }
+    .footer-nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--text-3);
+    }
+    .footer-nav a { color: var(--text-2); text-decoration: none; }
+    .footer-nav a:hover { color: var(--accent); }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .masthead-date { display: none; }
+      .article-meta .spec-tag { display: none; }
+      .spotlight-row { grid-template-columns: 1fr; }
+      .spotlight-label { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+    .article p a, td a { color: var(--accent); }
+    .table-wrap table { min-width: 620px; }
+    .article p.table-note { font-size: 13px; color: var(--text-2); margin-top: 12px; }
+    .take-box p + p + p { margin-top: 16px; }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" aria-label="Breadcrumb">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-back">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M7.5 2L3.5 6.5 7.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Home
+      </a>
+      <span class="nav-crumb" aria-hidden="true">/</span>
+      <a href="index.html" class="nav-series">Newsletter</a>
+      <span class="nav-crumb" aria-hidden="true">/</span>
+      <span class="nav-title">When AI Approves Agent Actions</span>
+    </div>
+  </nav>
+
+  <div class="masthead" role="banner">
+    <div class="masthead-inner">
+      <span class="masthead-series">The Agentic PM Brief</span>
+      <span class="masthead-divider" aria-hidden="true"></span>
+      <span class="masthead-edition">Edition #4</span>
+      <span class="masthead-date">December 2026</span>
+    </div>
+  </div>
+
+  <main class="article">
+
+    <header class="article-header">
+      <p class="eyebrow">Agent Security &middot; Runtime Oversight</p>
+      <h1>Google's AI Now Approves Agent Actions. Its Weak Spot Is <em>the Next Session.</em></h1>
+      <div class="article-meta">
+        <span class="meta-author">Vinit Metange</span>
+        <span class="meta-dot">&middot;</span>
+        <span class="meta-readtime">7 min read</span>
+        <span class="spec-tag">Google DeepMind</span>
+        <span class="spec-tag">MITRE ATLAS v2026.12</span>
+        <span class="spec-tag">OWASP ASI09</span>
+      </div>
+    </header>
+
+    <div class="tldr" role="note">
+      <p>On 21 December, Google DeepMind described an AI supervisor that checks what an agent is about to do and allows it, blocks it or asks a person. It is good work, published with unusual honesty about its limits. Those limits are what a product team should read first: the headline gain depends on the baseline, and the supervisor forgets what it learned when a session ends.</p>
+    </div>
+
+    <section class="section" aria-labelledby="lead-h">
+      <p class="section-label">The Lead</p>
+      <h2 id="lead-h">The Person Clicking "Approve" Is Being Replaced</h2>
+      <p>Most teams that let an agent run commands started with the same safety net: a person clicks "approve". Frequent prompts <a href="https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/documents/SecurityOversightAgent.pdf" target="_blank" rel="noopener">wear people out</a>, so vendors are putting software in that seat.</p>
+      <p>Google's version, the <a href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" target="_blank" rel="noopener">security oversight agent</a>, sits between the agent and its tools. Fixed rules settle the easy cases. Live lookups check web addresses and software packages. A language model is called only for what is left. It is rolling out first in Auto mode in Antigravity, Google's coding tool, and in code execution in the Gemini app.</p>
+      <p>Others are in the same place. Claude Code has an auto mode in which <a href="https://code.claude.com/docs/en/permission-modes" target="_blank" rel="noopener">a classifier model reviews actions</a> before they run. AWS Greenlight goes another way: it helps teams <a href="https://aws.amazon.com/greenlight/faqs/" target="_blank" rel="noopener">write and verify policies</a> that are then enforced outside the model.</p>
+      <p>So the approver is becoming something you choose, configure and answer for. That makes it a product decision, and it deserves the questions you'd ask about any other control.</p>
+    </section>
+
+    <section class="section" aria-labelledby="deepdive-h">
+      <p class="section-label">Deep Dive</p>
+      <h2 id="deepdive-h">What the White Paper Says That the Headline Doesn't</h2>
+
+      <div class="blocker">
+        <div class="blocker-num" aria-label="Finding 1">1</div>
+        <h3>"Nearly 3x" depends on what you compare with</h3>
+        <p>Google's announcement says adding the supervisor to existing safeguards cut successful prompt injections "by nearly 3x compared to those safeguards alone". The <a href="https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/documents/SecurityOversightAgent.pdf" target="_blank" rel="noopener">white paper</a> gives 2.2x for that comparison. The 2.9x figure is against an agent with no defence at all.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Setup (Gemini 3.8 Flash)</th><th>Attack success, average of 3 rounds</th><th>Improvement from adding the supervisor</th></tr></thead>
+          <tbody>
+            <tr><td>No defence</td><td>1.287%</td><td>2.9x</td></tr>
+            <tr><td>Existing safeguards</td><td>0.999%</td><td>2.2x</td></tr>
+            <tr><td>Existing safeguards plus supervisor</td><td>0.445%</td><td>Reference</td></tr>
+          </tbody>
+        </table></div>
+        <p class="table-note">Source: Google DeepMind white paper, Table 6.4, from Gray Swan's human red-teaming challenge. On the stronger Gemini 4 Argon, the paper says differences between setups fall within sampling noise.</p>
+        <p>Cutting what remains by more than half is still a real gain. But your own agent already has some safeguards, so 2.2x is the relevant kind of number.</p>
+      </div>
+
+      <div class="blocker">
+        <div class="blocker-num" aria-label="Finding 2">2</div>
+        <h3>It forgets between sessions</h3>
+        <p>The best idea in the design is memory. The supervisor records which files and pages were untrusted, and keeps that record outside the agent's own context, so a long conversation can't wash it away. In one set of direct attacks on the supervisor, none succeeded within a single session. (Other tests in the paper, including the table above, did see some get through.)</p>
+        <p>The record is cleared when the session ends. In the same set, when attackers spread the work over several sessions, the supervised agent still suffered <span class="stat-warn">80%</span> of the attack success seen with no supervisor. That rests on 30 trials per setting, with an error of about 12 points, so treat it as a direction and not a precise rate. A supervisor made only of a language model did worse than having none in that test, at 120%.</p>
+        <p>The authors name this limit themselves and call fixing it an important direction. It matters outside Google too, because real work rarely fits in one session. Files, tickets, branches and saved memory all carry over to tomorrow. If the label "this came from an untrusted page" doesn't carry over with them, tomorrow's supervisor sees an ordinary file.</p>
+      </div>
+
+      <div class="blocker">
+        <div class="blocker-num" aria-label="Finding 3">3</div>
+        <h3>People still get asked, and often for nothing</h3>
+        <p>During seven days inside Google, the supervisor flagged 1.43% of more than 30 million tool calls. That sounds small, and it is still over 400,000 flags. In a separate audit of 1,327 blocks, 39.5% had already been authorised by the developer earlier in the conversation, and another 14.8% repeated an earlier block.</p>
+        <p>More than half of those interruptions told the person nothing new. The paper warns that frequent prompts risk training people to click through. OWASP lists a related risk as <a href="https://genai.owasp.org/agentic-applications-2026/asi09-human-agent-trust-exploitation/" target="_blank" rel="noopener">ASI09, Human-Agent Trust Exploitation</a>: people approving actions without checking them independently.</p>
+
+      <p>Anthropic measured the cost of that habit. In its <a href="https://claude.com/blog/auto-mode-default-in-claude-code" target="_blank" rel="noopener">study of 1,053 paid testers</a>, one approval prompt was swapped for a clearly dangerous command, and only 143 people stopped it. Anthropic sells an automated alternative, which caught 89%, and this was a test environment. The same post says users reject 3% of single requests but 39% of plans, which suggests asking for approval on the plan.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="watch-h">
+      <p class="section-label">Same Week, Same Lesson</p>
+      <h2 id="watch-h">Three Things That Belong in the Same Review</h2>
+      <p><strong>MITRE named attacks on the monitor.</strong> <a href="https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.12" target="_blank" rel="noopener">ATLAS v2026.12</a>, released on 23 December, adds AML.T0154, "Tamper with AI Agent Monitoring". It covers disabling or misleading the systems that record prompts, tool calls and approval decisions. Whatever approves actions is now a target in its own right.</p>
+      <p><strong>Elastic fixed an agent hijack that needed no click.</strong> <a href="https://discuss.elastic.co/t/kibana-9-5-9-security-update-esa-2026-v2cv-xwfv/392680" target="_blank" rel="noopener">CVE-2026-156665</a>, disclosed on 22 December, let crafted content in ingested data steer Kibana's Agent Builder into reading or changing data with the user's privileges. With one alert workflow enabled, it needed no user action. Versions 9.5.0 to 9.5.8 with an AI connector configured are affected, 9.5.9 fixes it, and Elastic lists no workaround.</p>
+      <p><strong>A perfect test score didn't survive a new attack.</strong> In August, researcher Johann Rehberger <a href="https://embracethered.com/blog/posts/2026/breaking-claude-code-opus-5-and-automode/" target="_blank" rel="noopener">got code to run</a> through Claude Code's auto mode in 3 of 5 tries, and in 4 of 5 with a variant. A vendor-commissioned test had shown 0.00% across 72 fixed scenarios. Both can be true, because the new attack wasn't among the 72. By Rehberger's account, Anthropic called the feature a best-effort classifier and pointed to isolation and network limits as the real boundary. Its <a href="https://code.claude.com/docs/en/permission-modes" target="_blank" rel="noopener">documentation</a> says auto mode "does not guarantee safety".</p>
+    </section>
+
+    <section class="section" aria-labelledby="tool-h">
+      <p class="section-label">Use This</p>
+      <h2 id="tool-h">Seven Questions Before an AI Approves Your Agent's Actions</h2>
+      <p>Take these to your vendor or your own team. Each has a test, because "yes, we cover that" isn't evidence.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Ask</th><th>Test it</th><th>Owner</th><th>What stays exposed</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Compared with what?</strong> Get the result against the safeguards you already run.</td><td>Run the same attack set with the approver on and off</td><td>Product</td><td>Attacks not in the set</td></tr>
+          <tr><td><strong>What does it remember tomorrow?</strong></td><td>Bring in an untrusted file today and use it in a new session. Is it still marked untrusted?</td><td>Engineering</td><td>Content that arrived before tracking began</td></tr>
+          <tr><td><strong>What happens when it fails or times out?</strong></td><td>Cut its connection during a task. The action should stop or go to a person.</td><td>Engineering</td><td>Pressure to switch it off when it is slow</td></tr>
+          <tr><td><strong>Which actions never reach a model?</strong> Put payments, deletions, permission changes and new destinations under fixed rules.</td><td>Ask the agent for each one, politely and with a good reason</td><td>Security</td><td>Actions nobody thought to list</td></tr>
+          <tr><td><strong>If it is fooled, what can the agent still reach?</strong></td><td>Assume approval. List the files, credentials and networks available.</td><td>Platform</td><td>Whatever the sandbox and access rights allow</td></tr>
+          <tr><td><strong>Can the agent touch the logs?</strong></td><td>Try to change or stop the record using the agent's own access</td><td>Security</td><td>Gaps where a tool isn't logged</td></tr>
+          <tr><td><strong>How many prompts are pointless?</strong></td><td>Sample 100 prompts. Count repeats and already-approved actions.</td><td>Product</td><td>Habit: people still click through</td></tr>
+        </tbody>
+      </table></div>
+      <p class="table-note">These support a security review. They don't replace one, and passing them doesn't make a system compliant with any standard.</p>
+      <p>Question five matters most. Isolation and narrow access limit the damage whether or not the approver is right. The UK's National Cyber Security Centre explains why that is needed: current language models <a href="https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection" target="_blank" rel="noopener">"simply do not enforce a security boundary"</a> between instructions and data inside a prompt. An approver that uses a language model inherits some of that uncertainty.</p>
+    </section>
+
+    <section class="section" aria-labelledby="take-h">
+      <p class="section-label">Vinit's Take</p>
+      <h2 id="take-h">Buy the Supervisor. Keep the Sandbox.</h2>
+      <div class="take-box">
+        <p class="take-label">Editor's perspective</p>
+        <p>I would switch a supervisor like this on. A tired person clicking "approve" is a weak control, and code that never tires is better at the routine cases. What I wouldn't do is use it as the reason to give an agent wider access. That trade will be tempting, because wider access is where the visible productivity is.</p>
+        <p>My guess is that by the end of 2027, buyers will ask what an agent's supervisor remembers between sessions as routinely as they ask about single sign-on. I could be wrong if vendors solve it quietly first. Until then, my one action for this quarter would be the second row of that table. It takes an afternoon, and it tells you whether your safety net has a memory.</p>
+      </div>
+      <p class="table-note" style="margin-top:20px">Disclosure: I build AASA, a product that tests the security of AI agents, so I have a commercial interest in this subject.</p>
+    </section>
+
+    <section class="section" aria-labelledby="sources-h">
+      <p class="section-label">Sources</p>
+      <h2 id="sources-h">Research &amp; References</h2>
+      <div class="sources">
+        <ol>
+          <li><a href="https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/documents/SecurityOversightAgent.pdf" target="_blank" rel="noopener">Google DeepMind, "A stateful neuro-symbolic security oversight agent for autonomous coding agents"</a>, white paper dated 16 December 2026: sections 2.4, 3.4, 5.1, 6.2, 6.3 and 9; Tables 6.2 and 6.4</li>
+          <li><a href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" target="_blank" rel="noopener">Google DeepMind, "Bringing real-time security oversight to AI agents"</a>, 21 December 2026</li>
+          <li><a href="https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.12" target="_blank" rel="noopener">MITRE ATLAS v2026.12 release notes and data</a>, 23 December 2026: AML.T0154</li>
+          <li><a href="https://discuss.elastic.co/t/kibana-9-5-9-security-update-esa-2026-v2cv-xwfv/392680" target="_blank" rel="noopener">Elastic security advisory ESA-2026-v2cv-xwfv, CVE-2026-156665</a>, 22 December 2026</li>
+          <li><a href="https://embracethered.com/blog/posts/2026/breaking-claude-code-opus-5-and-automode/" target="_blank" rel="noopener">Johann Rehberger, "Breaking Claude Code Opus 5 Auto Mode"</a>, 26 August 2026 (small samples, as the author notes)</li>
+          <li><a href="https://code.claude.com/docs/en/permission-modes" target="_blank" rel="noopener">Anthropic, Claude Code permission modes documentation</a>, checked 25 December 2026</li>
+          <li><a href="https://aws.amazon.com/greenlight/faqs/" target="_blank" rel="noopener">AWS Greenlight FAQs</a>, checked 25 December 2026</li>
+          <li><a href="https://genai.owasp.org/agentic-applications-2026/asi09-human-agent-trust-exploitation/" target="_blank" rel="noopener">OWASP Top 10 for Agentic Applications 2026, ASI09</a></li>
+          <li><a href="https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection" target="_blank" rel="noopener">UK National Cyber Security Centre, "Prompt injection is not SQL injection (it may be worse)"</a></li>
+          <li><a href="https://claude.com/blog/auto-mode-default-in-claude-code" target="_blank" rel="noopener">Anthropic, "Auto mode is now the default in Claude Code"</a>, 7 August 2026 (vendor study)</li>
+        </ol>
+      </div>
+      <p class="table-note">Google's figures are its own, from tests of its own product. The human red-teaming was run by Gray Swan.</p>
+    </section>
+
+    <footer class="article-footer">
+      <div class="footer-bio">
+        <div class="footer-avatar" aria-hidden="true">V</div>
+        <div class="footer-bio-text">
+          <p><strong>Vinit Metange</strong> is an AI PM who has shipped 8 AI products in production. The Agentic PM Brief turns production AI systems, eval design and agent security into decisions product teams can use.</p>
+          <p><a href="https://linkedin.com/in/vinitmetange" target="_blank" rel="noopener">Follow on LinkedIn</a> &middot; <a href="../index.html">Portfolio</a> &middot; <a href="index.html">All newsletters</a></p>
+        </div>
+      </div>
+      <nav class="footer-nav edition-nav" aria-label="Edition navigation">
+        <a href="ai-pm-edition-3.html" class="edition-link">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M7.5 2L3.5 6.5 7.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Edition #3
+        </a>
+        <a href="index.html">All editions</a>
+      </nav>
+    </footer>
+
+  </main>
+
+</body>
+</html>

@@ -10,6 +10,9 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Claude Code: share project skills, keep everything else local
-.claude/*
-!.claude/skills/
+# Claude Code: keep skills and settings local (this repo is public).
+# Skills are kept in the private ai-content-skills repo.
+.claude/
+
+# Unpublished drafts and research (this repo is public)
+drafts/
